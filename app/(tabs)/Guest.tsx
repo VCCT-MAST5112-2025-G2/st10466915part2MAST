@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Button,
   FlatList,
@@ -6,8 +6,8 @@ import {
   Text,
   View,
 } from "react-native";
+import { MenuItem, useMenu } from "../../src/context/MenuContext";
 import MenuCard from "../components/MenuCard";
-import { MenuItem, useMenu } from "../context/MenuContext";
 
 export default function GuestScreen() {
   const { menuItems } = useMenu();

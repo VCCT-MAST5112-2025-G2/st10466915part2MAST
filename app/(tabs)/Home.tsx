@@ -1,8 +1,8 @@
-import React from "react";
 import { FlatList, StyleSheet, Text, View } from "react-native";
+import { useMenu } from "../../src/context/MenuContext";
+import { calculateAverages } from "../../src/context/utils/calculations";
 import MenuCard from "../components/MenuCard";
-import { useMenu } from "../context/MenuContext";
-import { calculateAverages } from "../utils/calculations";
+
 
 export default function HomeScreen() {
   const { menuItems } = useMenu();

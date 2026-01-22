@@ -1,11 +1,14 @@
 import React, { createContext, useContext, useState } from "react";
 import { ImageSourcePropType } from "react-native";
 
+// Menu item types
+export type CourseType = "Starters" | "Mains" | "Desserts";
+
 export type MenuItem = {
   id: string;
   dishName: string;
   description: string;
-  course: "Starters" | "Mains" | "Desserts";
+  course: CourseType;
   price: number;
   image?: ImageSourcePropType;
 };
@@ -18,6 +21,7 @@ type MenuContextType = {
 
 const MenuContext = createContext<MenuContextType | undefined>(undefined);
 
+// Initial menu items
 const initialMenu: MenuItem[] = [
   {
     id: "1",
@@ -35,14 +39,7 @@ const initialMenu: MenuItem[] = [
     price: 7,
     image: require("../../assets/images/starters/brush.jpg"),
   },
-  {
-    id: "3",
-    dishName: "Garlic Prawns",
-    description: "Sautéed prawns in garlic butter sauce served with a lemon wedge.",
-    course: "Starters",
-    price: 9.5,
-    image: require("../../assets/images/mains/prawns.jpg"),
-  },
+  { id: "3", dishName: "Garlic Prawns", description: "Sautéed prawns in garlic butter sauce served with a lemon wedge.", course: "Starters", price: 9.5, image: require("../../assets/images/mains/prawns.jpg"), },
   {
     id: "4",
     dishName: "Grilled Salmon",
@@ -51,56 +48,25 @@ const initialMenu: MenuItem[] = [
     price: 18,
     image: require("../../assets/images/mains/sam.jpg"),
   },
+  { id: "5", dishName: "Beef Lasagna", description: "Classic layered lasagna with rich meat sauce and creamy béchamel.", course: "Mains", price: 15.5, image: require("../../assets/images/mains/las.jpg"), },
+  { id: "6", dishName: "Chicken Alfredo Pasta", description: "Creamy Alfredo sauce tossed with fettuccine and grilled chicken breast.", course: "Mains", price: 16, image: require("../../assets/images/mains/alfre.jpg"), },
+  { id: "7", dishName: "Tiramisu", description: "Classic Italian dessert with espresso-soaked ladyfingers and mascarpone cream.", course: "Desserts", price: 6.5, image: require("../../assets/images/desserts/tira.jpg"), },
   {
-    id: "5",
-    dishName: "Beef Lasagna",
-    description: "Classic layered lasagna with rich meat sauce and creamy béchamel.",
-    course: "Mains",
-    price: 15.5,
-    image: require("../../assets/images/mains/las.jpg"),
-  },
-  {
-    id: "6",
-    dishName: "Chicken Alfredo Pasta",
-    description: "Creamy Alfredo sauce tossed with fettuccine and grilled chicken breast.",
-    course: "Mains",
-    price: 16,
-    image: require("../../assets/images/mains/alfre.jpg"),
-  },
-  {
-    id: "7",
+    id: "8",
     dishName: "Chocolate Lava Cake",
     description: "Warm chocolate cake with a gooey molten center.",
     course: "Desserts",
     price: 7,
     image: require("../../assets/images/desserts/lava.jpg"),
   },
-  {
-    id: "8",
-    dishName: "Tiramisu",
-    description: "Classic Italian dessert with espresso-soaked ladyfingers and mascarpone cream.",
-    course: "Desserts",
-    price: 6.5,
-    image: require("../../assets/images/desserts/tira.jpg"),
-  },
-  {
-    id: "9",
-    dishName: "Cheesecake",
-    description: "Creamy baked cheesecake with a buttery biscuit base and berry compote.",
-    course: "Desserts",
-    price: 6.8,
-    image: require("../../assets/images/desserts/cheese.jpg"),
-  },
+ 
 ];
 
 export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
   const [menuItems, setMenuItems] = useState<MenuItem[]>(initialMenu);
 
   const addMenuItem = (item: Omit<MenuItem, "id">) => {
-    setMenuItems((prev) => [
-      ...prev,
-      { ...item, id: Date.now().toString() },
-    ]);
+    setMenuItems((prev) => [...prev, { ...item, id: Date.now().toString() }]);
   };
 
   const removeMenuItem = (id: string) => {
@@ -116,11 +82,10 @@ export const MenuProvider = ({ children }: { children: React.ReactNode }) => {
 
 export const useMenu = () => {
   const context = useContext(MenuContext);
-  if (!context) {
-    throw new Error("useMenu must be used within MenuProvider");
-  }
+  if (!context) throw new Error("useMenu must be used within MenuProvider");
   return context;
 };
+
 
 
 

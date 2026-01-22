@@ -1,14 +1,16 @@
-import React, { useState } from "react";
+import { Picker } from "@react-native-picker/picker";
+import { useState } from "react";
 import { Alert, Button, FlatList, StyleSheet, Text, TextInput, View } from "react-native";
+import { CourseType, useMenu } from "../../src/context/MenuContext";
+import { calculateAverages } from "../../src/context/utils/calculations";
 import MenuCard from "../components/MenuCard";
-import { useMenu } from "../context/MenuContext";
-import { calculateAverages } from "../utils/calculations";
 
 export default function AddScreen() {
   const { menuItems, addMenuItem, removeMenuItem } = useMenu();
+
   const [dishName, setDishName] = useState("");
   const [description, setDescription] = useState("");
-  const [course, setCourse] = useState("Starters");
+  const [course, setCourse] = useState<CourseType>("Starters");
   const [price, setPrice] = useState("");
   const [image, setImage] = useState("");
 
@@ -34,7 +36,11 @@ export default function AddScreen() {
       image: image.trim() ? { uri: image.trim() } : undefined,
     });
 
-    setDishName(""); setDescription(""); setCourse("Starters"); setPrice(""); setImage("");
+    setDishName("");
+    setDescription("");
+    setCourse("Starters");
+    setPrice("");
+    setImage("");
   };
 
   return (
@@ -51,11 +57,41 @@ export default function AddScreen() {
       </View>
 
       {/* Form */}
-      <TextInput placeholder="Dish Name" style={styles.input} value={dishName} onChangeText={setDishName} />
-      <TextInput placeholder="Description" style={styles.input} value={description} onChangeText={setDescription} />
-      <TextInput placeholder="Course" style={styles.input} value={course} onChangeText={setCourse} />
-      <TextInput placeholder="Price" style={styles.input} keyboardType="numeric" value={price} onChangeText={setPrice} />
-      <TextInput placeholder="Image URL (optional)" style={styles.input} value={image} onChangeText={setImage} />
+      <TextInput
+        placeholder="Dish Name"
+        style={styles.input}
+        value={dishName}
+        onChangeText={setDishName}
+      />
+      <TextInput
+        placeholder="Description"
+        style={styles.input}
+        value={description}
+        onChangeText={setDescription}
+      />
+
+      {/* Picker for Course */}
+      <View style={styles.pickerContainer}>
+        <Picker selectedValue={course} onValueChange={(value) => setCourse(value as CourseType)}>
+          <Picker.Item label="Starters" value="Starters" />
+          <Picker.Item label="Mains" value="Mains" />
+          <Picker.Item label="Desserts" value="Desserts" />
+        </Picker>
+      </View>
+
+      <TextInput
+        placeholder="Price"
+        style={styles.input}
+        keyboardType="numeric"
+        value={price}
+        onChangeText={setPrice}
+      />
+      <TextInput
+        placeholder="Image URL (optional)"
+        style={styles.input}
+        value={image}
+        onChangeText={setImage}
+      />
 
       <Button title="Add Dish" color="#FF6B35" onPress={handleAdd} />
 
@@ -75,6 +111,23 @@ const styles = StyleSheet.create({
   title: { fontSize: 20, fontWeight: "bold", color: "#FF6B35", marginBottom: 12 },
   averages: { marginBottom: 12 },
   average: { fontSize: 16, color: "#FF6B35", fontWeight: "600" },
-  input: { borderWidth: 1, borderColor: "#ddd", borderRadius: 8, padding: 10, marginBottom: 10, backgroundColor: "#fff" },
+  input: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 8,
+    padding: 10,
+    marginBottom: 10,
+    backgroundColor: "#fff",
+  },
+  pickerContainer: {
+    borderWidth: 1,
+    borderColor: "#ddd",
+    borderRadius: 8,
+    marginBottom: 10,
+    overflow: "hidden",
+    backgroundColor: "#fff",
+  },
 });
+
+
 
