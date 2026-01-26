@@ -57,3 +57,8 @@ This project follows semantic versioning and documents major development milesto
 - Base folder structure
 - GitHub repository setup
 - Initial commits
+
+## [Unreleased]
+### Added
+- YouTube video link demonstrating the application functionality.
+

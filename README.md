@@ -49,6 +49,9 @@ README.md
 ```
 ## Github Link:
 ### https://github.com/VCCT-MAST5112-2025-G2/st10466915POE.git
+
+## Youtube Link:
+### https://youtube.com/shorts/jYUzoKdUWuo?feature=share
 ---
 
 ## ▶️ How to Run the App
@@ -107,6 +110,10 @@ All dependencies are defined in `package.json` and `package-lock.json` to ensure
 * **Institution:** IIE Varsity College, Cape Town
 
 ---
+
+## Changelog
+See `CHANGELOG.md` for a detailed history of updates and changes made to this project.
+
 
 ## ✅ Submission Ready
 
