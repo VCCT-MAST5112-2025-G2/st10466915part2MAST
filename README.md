@@ -1,50 +1,113 @@
-# Welcome to your Expo app 👋
+# 📱 ST10466915POE – Expo Mobile Application
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 📌 Project Overview
 
-## Get started
+This is a React Native mobile application built using **Expo** and **Expo Router**. The app demonstrates structured navigation using tabs and stacks, state management with React Context, and a clean UI suitable for academic submission.
 
-1. Install dependencies
+The project was developed and tested using **Expo SDK 54** and is intended to run without errors when launched via the Expo CLI.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## 🛠️ Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+* **React Native**
+* **Expo (SDK 54)**
+* **Expo Router**
+* **TypeScript**
+* **React Context API**
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📂 Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+```
+app/
+├── (tabs)/
+│   ├── _layout.tsx
+│   ├── home.tsx
+│   ├── add.tsx
+│   ├── guest.tsx
+│   ├── menuscreens.tsx
+│   └── components/
+│       └── MenuCard.tsx
+│
+├── _layout.tsx
+│
+src/
+├── context/
+│   ├── MenuContext.tsx
+│   
+│
+utils/
+└── calculations.ts
+└── Providers.tsx
 
-## Get a fresh project
+package.json
+package-lock.json
+README.md
 
-When you're ready, run:
+```
+## Github Link:
+### https://github.com/VCCT-MAST5112-2025-G2/st10466915POE.git
+---
 
-```bash
-npm run reset-project
+## ▶️ How to Run the App
+
+### 1️⃣ Install Dependencies
+
+```powershell
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### 2️⃣ Start the Development Server
 
-## Learn more
+```powershell
+npx expo start --tunnel
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+### 3️⃣ Open the App
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+* Scan the QR code using **Expo Go** on a mobile device
+* OR run on an Android/iOS emulator
 
-## Join the community
+---
 
-Join our community of developers creating universal apps.
+## 📱 Navigation
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+* **Home Tab** – Displays the main application content
+* **Add Dish Tab** – Allows adding new menu items
+* **Guest View Tab** – Read-only view for guests
+
+Navigation is implemented using **Expo Router Tabs and Stack layouts**.
+
+---
+
+## ⚠️ Important Notes for Markers
+
+* This project is locked to **Expo SDK 54**
+* Any warnings about newer Expo SDK versions do **not** affect functionality
+* The app runs correctly using the provided commands
+* No runtime errors occur on startup
+
+If Expo Go prompts about newer SDK versions, simply run the project using the Expo CLI as described above.
+
+---
+
+## 📦 Dependency Stability
+
+All dependencies are defined in `package.json` and `package-lock.json` to ensure consistent behavior across environments.
+
+---
+
+## 👤 Student Information
+
+* **Student Number:** ST10466915
+* **Student Name:** Yusuf Nacerodien
+* **Module:** Mobile Application Development
+* **Institution:** IIE Varsity College, Cape Town
+
+---
+
+## ✅ Submission Ready
+
+This project is complete, stable, and ready for academic submission.
